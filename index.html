@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Thought - Technical Project Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="Assets/logo.png" alt="Deep Thought Logo">
+        </div>
+        <div class="nav-icons">
+            <a href="#" class="icon-btn home-icon"><img src="logo_home.png" alt="Home"></a>
+            <a href="#" class="icon-btn tools-icon"><img src="logo_tools.png" alt="Tools"></a>
+            <a href="#" class="icon-btn notification-icon"><img src="logo_notification.png" alt="Notification"></a>
+            <div class="profile-pic">
+                <img src="logo_profile.png" alt="Profile">
+            </div>
+            <a href="#" class="icon-btn three-dots">
+                <img src="logo_dot.png" alt="Menu" class="dot-img">
+                <img src="logo_dot.png" alt="Menu" class="dot-img">
+                <img src="logo_dot.png" alt="Menu" class="dot-img">
+            </a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Left Sidebar (Journey Board) -->
+        <div class="sidebar left-sidebar collapsed">
+            <div class="sidebar-header">
+                <h3>Journey Board</h3>
+                <button class="toggle-btn"><img src="logo_arrow.png" alt="Toggle"></button>
+            </div>
+
+            <div class="sidebar-body">
+                <!-- Dynamic Content for Journey Board -->
+                <div class="sidebar-content" id="journey-board-content">
+                    <!-- Javascript will populate this -->
+                </div>
+
+                <div class="sidebar-collapsed-view">
+                    1
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <div class="content-header">
+                <h1 id="project-title">Loading Project...</h1>
+                <button class="submit-btn">Submit task</button>
+            </div>
+
+            <div class="hero-section">
+                <h3 id="task-title">Loading Task...</h3>
+                <p id="task-description">Loading Description...</p>
+            </div>
+
+            <!-- Dynamic Asset Container -->
+            <div class="cards-grid" id="asset-container">
+                <!-- Javascript will loop and populate assets here -->
+            </div>
+        </main>
+
+        <div class="sidebar right-sidebar">
+            <div class="black-bar"></div>
+            <div class="notice-text">Notice Board</div>
+            <img src="logo_x.png" alt="Close" class="close-x-icon">
+        </div>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="fab-container">
+        <button class="fab-btn blue"><i class="fas fa-question"></i></button>
+        <button class="fab-btn blue"><i class="fas fa-users"></i></button>
+        <button class="fab-btn blue"><i class="fas fa-calendar-alt"></i></button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
