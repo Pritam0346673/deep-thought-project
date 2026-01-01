@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 async function fetchProjectData() {
-    // Per instructions: "The data would come from local JSON vanables"
+
     // Skipping fetch to use the local fallbackData which we have corrected.
     return fallbackData;
 }
@@ -107,8 +107,7 @@ function handleProjectData(projectData) {
     const taskTitleEl = document.getElementById('task-title');
     const taskDescEl = document.getElementById('task-description');
     
-    // Assuming we display the first task as per current page context
-    // In a real app, this might come from a URL query param
+   
     const currentTask = projectData.tasks[0];
     
     projectTitleEl.textContent = projectData.title;
@@ -200,28 +199,12 @@ function createAssetContainer(asset) {
         <span class="arrow-btn"><i class="fas fa-chevron-up"></i></span> 
     `;
 
-    // Note: Description content logic modified. The prompt says "Description is collapsible".
-    // Usually the description text IS the content. 
-    // But in the previous code, description text was separate.
-    // Let's assume the "description" field is the short text shown in the header or just above.
-    // And the collapse part might be for "Methodology" or just the description body if it's long.
-    // In previous code: Header had Title. Description container had "Description" label and then the text.
-    // Let's stick effectively to previous design but ensure it works.
-    
+
     const descContent = document.createElement('div');
     descContent.className = 'description-content expanded'; 
     descContent.innerHTML = `<p>${asset.asset_description}</p>`; // Using same description for now
 
-    // NOTE: The UI in the screenshot shows "Description: To Explore more read more" then an arrow.
-    // And "Description: Story of Alignment..."
-    // So the text IS visible in the header? Or is it the label?
-    // Let's keep the Header having the label "Description: <Subtitle>" and the content is the body?
-    // Actually, looking at the JSON, 'asset_description' is "Story of Alignment...".
-    // I will put "Description" literal in the bold, and maybe the text in the content?
-    // Or text in the header?
     
-    // User requirement: "arrow next to every asset description... expand on clicking the arrow"
-    // I will put "Description" in the header. And the actual text in the body.
     descHeader.innerHTML = `
         <span class="desc-label"><strong>Description:</strong></span>
         <span class="arrow-btn"><i class="fas fa-chevron-up"></i></span> 
@@ -348,10 +331,7 @@ function renderArticleEditor() {
 }
 
 function render4SAMethod(contentUrl) {
-    // Note: The contentUrl might be a JSON link (like the one in the original script)
-    // For now, we keep the static HTML structure as per design, 
-    // but ideally we would fetch the 4SA content too if it's dynamic.
-    // Given the prompt "render all the assets in the task", if 4SA is an asset, we render this block.
+    
     return `
         <div class="foursa-content">
             <div class="accordion foursa-accordion">
